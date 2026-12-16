@@ -128,3 +128,61 @@ h2 { font-size: clamp(45px, 6vw, 82px); margin-bottom: 0; font-weight: 800; }.sp
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
   transform: translateZ(0);
 }
+
+.upcoming-event { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); padding: clamp(20px, 3.5vw, 44px); background: #fff; border: 1px solid #dbe1e9; }
+.event-artwork { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 12px; }
+.event-artwork img { display: block; width: 100%; height: auto; max-height: 430px; object-fit: contain; background: #f5f7fb; border: 1px solid #e1e5eb; }
+.event-content { min-width: 0; }
+.event-kicker, .event-facts span, .event-tracks h4, .event-track > span, .event-highlights strong, .event-mantra, .recruitment-status { color: #687487; font: 500 10px 'DM Mono', monospace; letter-spacing: .12em; }
+.event-kicker { margin-bottom: 15px; color: #0b1f3a; }
+.event-kicker span, .event-mantra span, .recruitment-status span { color: #bd9800; }
+.event-content > h3 { margin: 0 0 16px; color: #0b1f3a; font-size: clamp(29px, 3vw, 42px); letter-spacing: -.06em; line-height: 1.08; }
+.event-content > h3 em { color: #ad8300; font-style: normal; }
+.event-intro, .event-track p, .event-highlights p, .event-registration p { color: #687487; font-size: 13px; line-height: 1.7; }
+.event-intro { margin-bottom: 25px; }
+.event-facts { display: grid; gap: 0; border-top: 1px solid #e1e5eb; }
+.event-facts > div { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid #e1e5eb; }
+.event-facts span { padding-top: 2px; font-size: 9px; }
+.event-facts strong { color: #0b1f3a; font-size: 12px; font-weight: 700; line-height: 1.55; }
+.event-tracks { margin-top: 25px; }
+.event-tracks h4 { margin: 0 0 12px; color: #0b1f3a; }
+.event-track-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #dbe1e9; border: 1px solid #dbe1e9; }
+.event-track { display: flex; gap: 12px; padding: 14px; background: #f5f7fb; }
+.event-track > span { color: #ad8300; font-size: 9px; }
+.event-track h5 { margin: 0 0 6px; color: #0b1f3a; font: 700 11px 'DM Mono', monospace; letter-spacing: .02em; }
+.event-track p { margin: 0; font-size: 11px; line-height: 1.55; }
+.event-highlights { margin-top: 20px; padding: 16px; background: #f5f7fb; border-left: 3px solid #ffd43b; }
+.event-highlights strong { color: #0b1f3a; }
+.event-highlights p { margin: 8px 0 0; font-size: 12px; }
+.event-registration { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; padding: 18px; color: #f5f7fb; background: #0b1f3a; }
+.event-registration > div { flex: 1; }
+.event-registration strong { font-size: 13px; }
+.event-registration p { margin: 6px 0 0; color: #c3cedd; font-size: 11px; }
+.event-registration .button { flex-shrink: 0; }
+.event-mantra { margin: 20px 0 0; color: #0b1f3a; font-size: 9px; text-align: center; }
+.team-recruitment { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(24px, 5vw, 64px); align-items: center; margin-top: 78px; padding: clamp(24px, 5vw, 54px); color: #f5f7fb; background: #0b1f3a; }
+.team-recruitment .section-label { color: #ffd43b; }
+.recruitment-status { margin-bottom: 14px; color: #ffd43b; }
+.recruitment-copy h3 { margin: 0 0 16px; font-size: clamp(27px, 3.5vw, 43px); letter-spacing: -.06em; line-height: 1.08; }
+.recruitment-copy > p { color: #c3cedd; font-size: 14px; line-height: 1.75; }
+.recruitment-copy .recruitment-note { color: #ffd43b; font-size: 12px; }
+.recruitment-form { min-width: 0; background: #fff; }
+.recruitment-form iframe { display: block; width: 100%; height: 520px; border: 0; }
+
+@media (max-width: 900px) {
+  .upcoming-event, .team-recruitment { grid-template-columns: 1fr; }
+  .event-artwork { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .event-artwork img { max-height: 500px; }
+}
+
+@media (max-width: 640px) {
+  .upcoming-event { padding: 17px; }
+  .event-artwork { grid-template-columns: 1fr 1fr; }
+  .event-artwork img { max-height: 320px; }
+  .event-track-grid { grid-template-columns: 1fr; }
+  .event-facts > div { grid-template-columns: 90px 1fr; gap: 10px; }
+  .event-registration { flex-direction: column; align-items: stretch; }
+  .event-registration .button { width: 100%; }
+  .team-recruitment { margin-top: 52px; padding: 24px 18px; }
+  .recruitment-form iframe { height: 560px; }
+}
