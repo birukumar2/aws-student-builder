@@ -16,7 +16,6 @@ import {
   Minus,
   Network,
   Server,
-  Sparkles,
   Terminal,
   Users,
   X,
@@ -46,6 +45,8 @@ import pastEventPhoto05 from '@/assets/events/past-event-05.jpeg';
 import pastEventPhoto06 from '@/assets/events/past-event-06.jpeg';
 import pastEventPhoto07 from '@/assets/events/past-event-07.jpeg';
 import pastEventPhoto08 from '@/assets/events/past-event-08.jpeg';
+import eventPoster from '@/assets/events/from-zero-to-builder-poster.png';
+import eventFlyer from '@/assets/events/from-zero-to-builder-flyer.jpg';
 
 type TeamMember = {
   name: string;
@@ -145,6 +146,13 @@ const pastEventPhotos = [
   { src: pastEventPhoto06, alt: 'AWS SBG presentation during the event' },
   { src: pastEventPhoto07, alt: 'Faculty members at the AWS SBG event' },
   { src: pastEventPhoto08, alt: 'AWS SBG student team at the event desk' },
+];
+
+const eventLearningTracks = [
+  { title: 'Linux & Terminal', description: 'Linux basics, command-line essentials, files and directories.' },
+  { title: 'Git & GitHub', description: 'Version control, repositories, commits, branches and collaboration.' },
+  { title: 'Cloud Fundamentals', description: 'Cloud computing, IaaS, PaaS, SaaS and an introduction to AWS.' },
+  { title: 'Networking Fundamentals', description: 'IP addresses, DNS, HTTP/HTTPS, ports and client-server communication.' },
 ];
 
 const socialLinks = [
@@ -263,9 +271,47 @@ function App() {
 
         <section className="why section-pad section-navy"><div className="section-intro split-intro"><div><SectionLabel>03 / THE ADVANTAGE</SectionLabel><h2>WHY JOIN<br /><em>AWS SBG?<span>_</span></em></h2></div><div className="stat-callout"><strong>01</strong><span>COMMUNITY<br />OVER COMPETITION</span></div></div><div className="why-grid">{['HANDS-ON LEARNING', 'AWS & CLOUD', 'PROJECTS', 'HACKATHONS', 'COMMUNITY', 'CAREER GROWTH'].map((title, i) => <div className="why-item" key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{['Learn by doing, not just watching.', 'Build practical cloud skills that travel.', 'Create solutions with a real purpose.', 'Build, compete and collaborate.', 'Meet motivated student builders.', 'Grow technical and professional confidence.'][i]}</p></div>)}</div></section>
 
-        <section id="events" className="events section-pad"><div className="section-intro split-intro"><div><SectionLabel>04 / EVENT LOG</SectionLabel><h2>BUILD. LEARN.<br /><em>REPEAT<span>_</span></em></h2></div><div className="tabs"><button className={eventTab === 'UPCOMING' ? 'active' : ''} onClick={() => setEventTab('UPCOMING')}>UPCOMING</button><button className={eventTab === 'PAST' ? 'active' : ''} onClick={() => setEventTab('PAST')}>PAST</button></div></div>{eventTab === 'PAST' ? <><div className="past-event-summary"><h3>THE ARCHIVE IS JUST GETTING STARTED.</h3><p>Stay connected for upcoming workshops, technical sessions and community activities.</p><a href="https://www.meetup.com/aws-sbg-at-government-engineering-college-buxar/" target="_blank" rel="noreferrer" className="text-link">VIEW MEETUP <ArrowUpRight size={16} /></a><div className="free-badge">₹0 · FREE REGISTRATION</div></div><div className="past-event-gallery" aria-label="Past event photo gallery">{pastEventPhotos.map((photo, index) => <figure className={index === 2 ? 'past-event-photo portrait-photo' : 'past-event-photo'} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /></figure>)}</div></> : <div className="event-empty"><div className="empty-mark"><Sparkles size={25} /></div><h3>NO UPCOMING EVENTS ANNOUNCED YET.</h3><p>Stay connected for upcoming workshops, technical sessions and community activities.</p><a href="https://www.meetup.com/aws-sbg-at-government-engineering-college-buxar/" target="_blank" rel="noreferrer" className="text-link">VIEW MEETUP <ArrowUpRight size={16} /></a><div className="free-badge">₹0 · FREE REGISTRATION</div></div>}</section>
+        <section id="events" className="events section-pad">
+          <div className="section-intro split-intro">
+            <div><SectionLabel>04 / EVENT LOG</SectionLabel><h2>BUILD. LEARN.<br /><em>REPEAT<span>_</span></em></h2></div>
+            <div className="tabs"><button className={eventTab === 'UPCOMING' ? 'active' : ''} onClick={() => setEventTab('UPCOMING')}>UPCOMING</button><button className={eventTab === 'PAST' ? 'active' : ''} onClick={() => setEventTab('PAST')}>PAST</button></div>
+          </div>
+          {eventTab === 'PAST' ? <><div className="past-event-summary"><h3>THE ARCHIVE IS JUST GETTING STARTED.</h3><p>Stay connected for upcoming workshops, technical sessions and community activities.</p><a href="https://www.meetup.com/aws-sbg-at-government-engineering-college-buxar/" target="_blank" rel="noreferrer" className="text-link">VIEW MEETUP <ArrowUpRight size={16} /></a><div className="free-badge">₹0 · FREE REGISTRATION</div></div><div className="past-event-gallery" aria-label="Past event photo gallery">{pastEventPhotos.map((photo, index) => <figure className={index === 2 ? 'past-event-photo portrait-photo' : 'past-event-photo'} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /></figure>)}</div></> : (
+            <article className="upcoming-event">
+              <div className="event-artwork">
+                <img className="event-poster" src={eventPoster} alt="From Zero to Builder: Phase 1 — The Foundations event poster" />
+                <img className="event-flyer" src={eventFlyer} alt="From Zero to Builder: Phase 1 event flyer" loading="lazy" />
+              </div>
+              <div className="event-content">
+                <div className="event-kicker">EVENT 02 <span>·</span> PHASE 01</div>
+                <h3>From Zero to Builder:<br /><em>Phase 1 – Foundations</em></h3>
+                <p className="event-intro">Ready to move beyond theory and start building? Join AWS Student Builder Group – GEC Buxar for the first phase of our learning roadmap: the foundations every aspiring developer, cloud enthusiast and technology student should know.</p>
+                <div className="event-facts">
+                  <div><span>DATE &amp; TIME</span><strong>Wednesday, 23 December 2026<br />2:00 PM – 4:00 PM IST</strong></div>
+                  <div><span>VENUE</span><strong>Government Engineering College, Buxar<br />New Campus, Mahadah, Bihar 802103</strong></div>
+                  <div><span>HOSTED BY</span><strong>AWS Student Builder Group – GEC Buxar</strong></div>
+                </div>
+                <div className="event-tracks">
+                  <h4>WHAT YOU'LL LEARN</h4>
+                  <div className="event-track-grid">{eventLearningTracks.map((track, index) => <div className="event-track" key={track.title}><span>0{index + 1}</span><div><h5>{track.title}</h5><p>{track.description}</p></div></div>)}</div>
+                </div>
+                <div className="event-highlights"><strong>HANDS-ON &amp; BEGINNER FRIENDLY</strong><p>Practical demonstrations, interactive learning, Linux and Git challenges, and team-based problem solving with fellow technology enthusiasts. No advanced technical knowledge required.</p></div>
+                <div className="event-registration">
+                  <div><strong>Registration is mandatory · Limited seats</strong><p>Only confirmed attendees with a valid event ticket can enter. No walk-ins. Please arrive before the event begins.</p></div>
+                  <a className="button button-primary" href="https://www.meetup.com/aws-sbg-at-government-engineering-college-buxar/events/317792874/?eventOrigin=home_next_event_you_are_attending" target="_blank" rel="noreferrer">REGISTER ON MEETUP <ArrowUpRight size={17} /></a>
+                </div>
+                <p className="event-mantra">LEARN <span>→</span> PRACTISE <span>→</span> BUILD <span>→</span> SHARE <span>→</span> GROW</p>
+              </div>
+            </article>
+          )}
+        </section>
 
-        <section id="team" className="team section-pad"><div className="section-intro split-intro"><div><SectionLabel>05 / CORE BUILDERS</SectionLabel><h2>MEET THE<br /><em>BUILDERS<span>_</span></em></h2></div><p>One leader. Five core leads. One mission.<br />Every role is an invitation to take ownership.</p></div><div className="team-grid">{team.map((member) => <article className="team-card" key={member.name}><div className="portrait" style={{ '--portrait-accent': member.accent } as CSSProperties}><img src={member.photo} alt={`${member.name}, ${member.role}`} /><div className="portrait-tag">CORE<br />BUILDER</div></div><div className="team-card-content"><div className="team-role">{member.shortRole}</div><h3>{member.name}</h3><button className="responsibilities-toggle" onClick={() => setExpandedMember(expandedMember === member.name ? null : member.name)}>{expandedMember === member.name ? 'HIDE ROLE' : 'VIEW ROLE'} <ChevronDown size={15} className={expandedMember === member.name ? 'rotated' : ''} /></button>{expandedMember === member.name && <ul>{member.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul>}<div className="team-social"><a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} LinkedIn profile`}><Linkedin size={16} /> LINKEDIN PROFILE</a></div></div></article>)}</div><div className="team-principle"><span className="principle-symbol">+</span><div><SectionLabel>TEAM PRINCIPLE</SectionLabel><h3>ONE TEAM. ONE COMMUNITY.</h3><p>These roles represent areas of ownership, not strict boundaries. Anyone can propose a session, prepare a PPT, contribute to documentation or suggest an event. Collaboration over hierarchy.</p></div></div></section>
+        <section id="team" className="team section-pad"><div className="section-intro split-intro"><div><SectionLabel>05 / CORE BUILDERS</SectionLabel><h2>MEET THE<br /><em>BUILDERS<span>_</span></em></h2></div><p>One leader. Five core leads. One mission.<br />Every role is an invitation to take ownership.</p></div><div className="team-grid">{team.map((member) => <article className="team-card" key={member.name}><div className="portrait" style={{ '--portrait-accent': member.accent } as CSSProperties}><img src={member.photo} alt={`${member.name}, ${member.role}`} /><div className="portrait-tag">CORE<br />BUILDER</div></div><div className="team-card-content"><div className="team-role">{member.shortRole}</div><h3>{member.name}</h3><button className="responsibilities-toggle" onClick={() => setExpandedMember(expandedMember === member.name ? null : member.name)}>{expandedMember === member.name ? 'HIDE ROLE' : 'VIEW ROLE'} <ChevronDown size={15} className={expandedMember === member.name ? 'rotated' : ''} /></button>{expandedMember === member.name && <ul>{member.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul>}<div className="team-social"><a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} LinkedIn profile`}><Linkedin size={16} /> LINKEDIN PROFILE</a></div></div></article>)}</div>
+          <section className="team-recruitment" aria-labelledby="team-recruitment-title">
+            <div className="recruitment-copy"><SectionLabel>JOIN THE TEAM</SectionLabel><div className="recruitment-status">OPEN ROLE <span>·</span> ANCHOR</div><h3 id="team-recruitment-title">WE'RE RECRUITING AN ANCHOR.</h3><p>Want to host our sessions, introduce speakers and help our events flow? Fill out the form to join the AWS Student Builder Group – GEC Buxar team.</p><p className="recruitment-note">Share your interest using the embedded form. We look forward to welcoming you.</p></div>
+            <div className="recruitment-form"><iframe title="AWS SBG GEC Buxar team recruitment form" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAO__V0hozdURVNQMzU3QVlEQzJLQVlPTFVVNTI4Vlc4Vy4u&amp;embed=true" loading="lazy" allowFullScreen /></div>
+          </section>
+          <div className="team-principle"><span className="principle-symbol">+</span><div><SectionLabel>TEAM PRINCIPLE</SectionLabel><h3>ONE TEAM. ONE COMMUNITY.</h3><p>These roles represent areas of ownership, not strict boundaries. Anyone can propose a session, prepare a PPT, contribute to documentation or suggest an event. Collaboration over hierarchy.</p></div></div></section>
 
         <section id="projects" className="build-lab section-pad section-navy"><div className="section-intro split-intro"><div><SectionLabel>06 / BUILD LAB</SectionLabel><h2>IDEAS INTO<br /><em>REALITY<span>_</span></em></h2></div><p>Collaborative builds are on the way. Bring a problem, a teammate or simply your curiosity.</p></div><div className="project-coming"><div className="project-icon"><Terminal size={30} /></div><div><div className="project-kicker">PROJECTS COMING SOON</div><h3>THE NEXT BUILD STARTS WITH YOU.</h3><p>The AWS SBG GEC Buxar community is preparing projects and collaborative builds.</p></div><a href="https://chat.whatsapp.com/Ku8BAWKIpWuHsR4bcQ4uXY" target="_blank" rel="noreferrer" className="button button-primary">START A CONVERSATION <ArrowUpRight size={17} /></a></div><div className="project-tags">{['CLOUD PROJECTS', 'AI PROJECTS', 'WEB APPS', 'SERVERLESS', 'DEVOPS', 'OPEN SOURCE'].map((tag) => <span key={tag}>{tag}</span>)}</div></section>
 
