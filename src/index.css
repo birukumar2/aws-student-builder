@@ -165,9 +165,34 @@ h2 { font-size: clamp(45px, 6vw, 82px); margin-bottom: 0; font-weight: 800; }.sp
 .recruitment-status { margin-bottom: 14px; color: #ffd43b; }
 .recruitment-copy h3 { margin: 0 0 16px; font-size: clamp(27px, 3.5vw, 43px); letter-spacing: -.06em; line-height: 1.08; }
 .recruitment-copy > p { color: #c3cedd; font-size: 14px; line-height: 1.75; }
-.recruitment-copy .recruitment-note { color: #ffd43b; font-size: 12px; }
-.recruitment-form { min-width: 0; background: #fff; }
-.recruitment-form iframe { display: block; width: 100%; height: 520px; border: 0; }
+.event-countdown { margin: 22px 0 25px; padding: 20px; border: 1px solid #dbe1e9; background: #f5f7fb; }
+.countdown-status { display: flex; align-items: center; gap: 9px; color: #0b1f3a; font: 700 10px 'DM Mono', monospace; letter-spacing: .12em; }
+.countdown-status .status-dot { flex: 0 0 6px; animation: countdown-pulse 1.6s ease-in-out infinite; }
+.countdown-intro { margin: 12px 0 0; color: #687487; font-size: 12px; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.countdown-unit { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 13px 6px; border: 1px solid #dbe1e9; background: #fff; animation: countdown-float 2.8s ease-in-out infinite; }
+.countdown-unit:nth-child(2) { animation-delay: -.4s; }
+.countdown-unit:nth-child(3) { animation-delay: -.8s; }
+.countdown-unit:nth-child(4) { animation-delay: -1.2s; }
+.countdown-unit strong { color: #0b1f3a; font: 700 clamp(24px, 3vw, 36px)/1 'DM Mono', monospace; letter-spacing: -.06em; }
+.countdown-unit span { color: #687487; font: 8px 'DM Mono', monospace; letter-spacing: .1em; }
+.event-countdown.is-live { color: #f5f7fb; border-color: #0b1f3a; background: #0b1f3a; }
+.event-countdown.is-live .countdown-status { color: #ffd43b; }
+.event-countdown.is-live .status-dot { background: #61d095; box-shadow: 0 0 14px #61d095; }
+.event-live-content h4 { margin: 16px 0 8px; color: #f5f7fb; font: 700 16px 'DM Mono', monospace; letter-spacing: .02em; }
+.event-live-content p { margin: 0; color: #c3cedd; font-size: 12px; line-height: 1.7; }
+.event-live-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
+.button-ghost-light { color: #f5f7fb; border: 1px solid #687487; }
+.button-ghost-light:hover { color: #ffd43b; border-color: #ffd43b; }
+.event-anchor-photo { min-height: 285px; position: relative; overflow: hidden; border: 1px solid rgba(255,212,59,.55); background: #05070a; }
+.event-anchor-photo img { display: block; width: 100%; height: 100%; min-height: 285px; object-fit: cover; object-position: center 36%; }
+.event-anchor-photo span { position: absolute; right: 12px; bottom: 12px; left: 12px; padding: 10px 12px; color: #f5f7fb; background: rgba(5,7,10,.78); font: 9px 'DM Mono', monospace; letter-spacing: .1em; }
+.event-anchor-photo i { color: #ffd43b; font-style: normal; }
+@keyframes countdown-pulse { 50% { opacity: .45; box-shadow: 0 0 3px #ffd43b; } }
+@keyframes countdown-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .countdown-status .status-dot, .countdown-unit { animation: none; }
+}
 
 @media (max-width: 900px) {
   .upcoming-event, .team-recruitment { grid-template-columns: 1fr; }
@@ -184,5 +209,6 @@ h2 { font-size: clamp(45px, 6vw, 82px); margin-bottom: 0; font-weight: 800; }.sp
   .event-registration { flex-direction: column; align-items: stretch; }
   .event-registration .button { width: 100%; }
   .team-recruitment { margin-top: 52px; padding: 24px 18px; }
-  .recruitment-form iframe { height: 560px; }
+  .event-live-actions { flex-direction: column; }
+  .event-live-actions .button { width: 100%; }
 }

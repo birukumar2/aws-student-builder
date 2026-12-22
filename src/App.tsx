@@ -37,6 +37,7 @@ import amitKumarPhoto from '@/assets/team/amit-kumar.jpeg';
 import biruKumarPhoto from '@/assets/team/biru-kumar.png';
 import amanjeetKumarPhoto from '@/assets/team/amanjeet-kumar.jpeg';
 import viratRajPhoto from '@/assets/team/virat-raj.jpeg';
+import vaishnaviSinhaPhoto from '@/assets/team/vaishnavi-sinha.jpg';
 import pastEventPhoto01 from '@/assets/events/past-event-01.jpeg';
 import pastEventPhoto02 from '@/assets/events/past-event-02.jpeg';
 import pastEventPhoto03 from '@/assets/events/past-event-03.jpeg';
@@ -180,8 +181,59 @@ const legalContent = {
 
 type LegalDocument = keyof typeof legalContent;
 
+const eventStartTime = new Date('2026-12-23T14:00:00+05:30');
+
 function SectionLabel({ children }: { children: string }) {
   return <div className="section-label"><Minus size={16} strokeWidth={3} /> {children}</div>;
+}
+
+function EventCountdown() {
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  const millisecondsLeft = Math.max(0, eventStartTime.getTime() - now);
+  const isLive = millisecondsLeft === 0;
+  const units = [
+    ['DAYS', Math.floor(millisecondsLeft / 86_400_000)],
+    ['HOURS', Math.floor((millisecondsLeft / 3_600_000) % 24)],
+    ['MINUTES', Math.floor((millisecondsLeft / 60_000) % 60)],
+    ['SECONDS', Math.floor((millisecondsLeft / 1000) % 60)],
+  ] as const;
+
+  return (
+    <div className={isLive ? 'event-countdown is-live' : 'event-countdown'}>
+      <div className="countdown-status" aria-live="polite">
+        <span className="status-dot" />
+        {isLive ? 'EVENT IS LIVE' : 'COUNTDOWN TO EVENT'}
+      </div>
+      {isLive ? (
+        <div className="event-live-content">
+          <h4>IT'S LIVE — ATTEND IT NOW</h4>
+          <p>Join us at Government Engineering College, Buxar. Follow our Instagram Stories for live updates.</p>
+          <div className="event-live-actions">
+            <a className="button button-primary" href="https://maps.google.com/?q=Government+Engineering+College+Buxar+New+Campus+Mahadah+Bihar+802103" target="_blank" rel="noreferrer">ATTEND THE EVENT NOW <ArrowUpRight size={16} /></a>
+            <a className="button button-ghost-light" href="https://www.instagram.com/aws.sbg.gecbuxar/" target="_blank" rel="noreferrer">FOLLOW INSTAGRAM STORIES <Instagram size={16} /></a>
+          </div>
+        </div>
+      ) : (
+        <>
+          <p className="countdown-intro">We go live at 2:00 PM IST on December 23.</p>
+          <div className="countdown-grid" role="timer">
+            {units.map(([label, value]) => (
+              <div className="countdown-unit" key={label}>
+                <strong>{String(value).padStart(2, '0')}</strong>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 function App() {
@@ -286,10 +338,12 @@ function App() {
                 <div className="event-kicker">EVENT 02 <span>·</span> PHASE 01</div>
                 <h3>From Zero to Builder:<br /><em>Phase 1 – Foundations</em></h3>
                 <p className="event-intro">Ready to move beyond theory and start building? Join AWS Student Builder Group – GEC Buxar for the first phase of our learning roadmap: the foundations every aspiring developer, cloud enthusiast and technology student should know.</p>
+                <EventCountdown />
                 <div className="event-facts">
                   <div><span>DATE &amp; TIME</span><strong>Wednesday, 23 December 2026<br />2:00 PM – 4:00 PM IST</strong></div>
                   <div><span>VENUE</span><strong>Government Engineering College, Buxar<br />New Campus, Mahadah, Bihar 802103</strong></div>
                   <div><span>HOSTED BY</span><strong>AWS Student Builder Group – GEC Buxar</strong></div>
+                  <div><span>EVENT ANCHOR</span><strong>Vaishnavi Sinha</strong></div>
                 </div>
                 <div className="event-tracks">
                   <h4>WHAT YOU'LL LEARN</h4>
@@ -297,8 +351,8 @@ function App() {
                 </div>
                 <div className="event-highlights"><strong>HANDS-ON &amp; BEGINNER FRIENDLY</strong><p>Practical demonstrations, interactive learning, Linux and Git challenges, and team-based problem solving with fellow technology enthusiasts. No advanced technical knowledge required.</p></div>
                 <div className="event-registration">
-                  <div><strong>Registration is mandatory · Limited seats</strong><p>Only confirmed attendees with a valid event ticket can enter. No walk-ins. Please arrive before the event begins.</p></div>
-                  <a className="button button-primary" href="https://www.meetup.com/aws-sbg-at-government-engineering-college-buxar/events/317792874/?eventOrigin=home_next_event_you_are_attending" target="_blank" rel="noreferrer">REGISTER ON MEETUP <ArrowUpRight size={17} /></a>
+                  <div><strong>Registration is closed for now.</strong><p>Join our Meetup group for updates about the next event.</p></div>
+                  <a className="button button-primary" href="https://www.meetup.com/aws-sbg-at-government-engineering-college-buxar/" target="_blank" rel="noreferrer">JOIN MEETUP FOR THE NEXT EVENT <ArrowUpRight size={17} /></a>
                 </div>
                 <p className="event-mantra">LEARN <span>→</span> PRACTISE <span>→</span> BUILD <span>→</span> SHARE <span>→</span> GROW</p>
               </div>
@@ -307,9 +361,9 @@ function App() {
         </section>
 
         <section id="team" className="team section-pad"><div className="section-intro split-intro"><div><SectionLabel>05 / CORE BUILDERS</SectionLabel><h2>MEET THE<br /><em>BUILDERS<span>_</span></em></h2></div><p>One leader. Five core leads. One mission.<br />Every role is an invitation to take ownership.</p></div><div className="team-grid">{team.map((member) => <article className="team-card" key={member.name}><div className="portrait" style={{ '--portrait-accent': member.accent } as CSSProperties}><img src={member.photo} alt={`${member.name}, ${member.role}`} /><div className="portrait-tag">CORE<br />BUILDER</div></div><div className="team-card-content"><div className="team-role">{member.shortRole}</div><h3>{member.name}</h3><button className="responsibilities-toggle" onClick={() => setExpandedMember(expandedMember === member.name ? null : member.name)}>{expandedMember === member.name ? 'HIDE ROLE' : 'VIEW ROLE'} <ChevronDown size={15} className={expandedMember === member.name ? 'rotated' : ''} /></button>{expandedMember === member.name && <ul>{member.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul>}<div className="team-social"><a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} LinkedIn profile`}><Linkedin size={16} /> LINKEDIN PROFILE</a></div></div></article>)}</div>
-          <section className="team-recruitment" aria-labelledby="team-recruitment-title">
-            <div className="recruitment-copy"><SectionLabel>JOIN THE TEAM</SectionLabel><div className="recruitment-status">OPEN ROLE <span>·</span> ANCHOR</div><h3 id="team-recruitment-title">WE'RE RECRUITING AN ANCHOR.</h3><p>Want to host our sessions, introduce speakers and help our events flow? Fill out the form to join the AWS Student Builder Group – GEC Buxar team.</p><p className="recruitment-note">Share your interest using the embedded form. We look forward to welcoming you.</p></div>
-            <div className="recruitment-form"><iframe title="AWS SBG GEC Buxar team recruitment form" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAO__V0hozdURVNQMzU3QVlEQzJLQVlPTFVVNTI4Vlc4Vy4u&amp;embed=true" loading="lazy" allowFullScreen /></div>
+          <section className="team-recruitment event-anchor" aria-labelledby="event-anchor-title">
+            <div className="recruitment-copy"><SectionLabel>EVENT 02 / YOUR HOST</SectionLabel><div className="recruitment-status">MEET THE EVENT ANCHOR</div><h3 id="event-anchor-title">YOUR ANCHOR IS<br />VAISHNAVI SINHA.</h3><p>Vaishnavi Sinha will be your anchor for From Zero to Builder: Phase 1 – Foundations.</p></div>
+            <div className="event-anchor-photo"><img src={vaishnaviSinhaPhoto} alt="Vaishnavi Sinha, anchor for From Zero to Builder: Phase 1 – Foundations" /><span>EVENT ANCHOR <i>·</i> 23 DECEMBER 2026</span></div>
           </section>
           <div className="team-principle"><span className="principle-symbol">+</span><div><SectionLabel>TEAM PRINCIPLE</SectionLabel><h3>ONE TEAM. ONE COMMUNITY.</h3><p>These roles represent areas of ownership, not strict boundaries. Anyone can propose a session, prepare a PPT, contribute to documentation or suggest an event. Collaboration over hierarchy.</p></div></div></section>
 
