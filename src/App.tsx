@@ -1,13 +1,15 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import {
   ArrowUpRight,
+  BookOpen,
   ChevronDown,
   ChevronRight,
   Cloud,
   Code2,
   Cpu,
-  ExternalLink,
   Globe2,
+  HeartHandshake,
+  Images,
   Instagram,
   Linkedin,
   Mail,
@@ -22,10 +24,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
-import { CloudCursor } from '@/components/ui/cloud-cursor';
-import { CursorGlow } from '@/components/ui/cursor-glow';
 import { ImageHover } from '@/components/ui/image-reveal';
-import { SmoothCursor } from '@/components/ui/smooth-cursor';
+import { PointerEffects } from '@/components/ui/pointer-effects';
 import { Loader } from '@/components/ui/loader';
 import { ScrollProgress } from '@/components/ui/scroll-progress';
 import { useScrollReveal } from '@/hooks/use-scroll-reveal';
@@ -37,7 +37,6 @@ import amitKumarPhoto from '@/assets/team/amit-kumar.jpeg';
 import biruKumarPhoto from '@/assets/team/biru-kumar.png';
 import amanjeetKumarPhoto from '@/assets/team/amanjeet-kumar.jpeg';
 import viratRajPhoto from '@/assets/team/virat-raj.jpeg';
-import vaishnaviSinhaPhoto from '@/assets/team/vaishnavi-sinha.jpg';
 import pastEventPhoto01 from '@/assets/events/past-event-01.jpeg';
 import pastEventPhoto02 from '@/assets/events/past-event-02.jpeg';
 import pastEventPhoto03 from '@/assets/events/past-event-03.jpeg';
@@ -46,8 +45,8 @@ import pastEventPhoto05 from '@/assets/events/past-event-05.jpeg';
 import pastEventPhoto06 from '@/assets/events/past-event-06.jpeg';
 import pastEventPhoto07 from '@/assets/events/past-event-07.jpeg';
 import pastEventPhoto08 from '@/assets/events/past-event-08.jpeg';
-import eventPoster from '@/assets/events/from-zero-to-builder-poster.png';
-import eventFlyer from '@/assets/events/from-zero-to-builder-flyer.jpg';
+import event01Banner from '@/assets/EVENT01.jpg';
+import event02Banner from '@/assets/Banner02.png';
 
 type TeamMember = {
   name: string;
@@ -132,12 +131,6 @@ const focusAreas = [
   ['06', 'OPEN SOURCE', 'Learn in public, contribute together and grow your builder portfolio.', Globe2],
 ] as const;
 
-const resources = {
-  Beginner: ['Cloud Fundamentals', 'AWS Fundamentals', 'IAM', 'S3', 'EC2'],
-  Intermediate: ['Lambda', 'VPC', 'APIs', 'Databases', 'Serverless'],
-  Advanced: ['Cloud Architecture', 'DevOps', 'Cloud Security', 'System Design', 'AI / ML'],
-};
-
 const pastEventPhotos = [
   { src: pastEventPhoto01, alt: 'AWS SBG team holding the Student Builder Group banner' },
   { src: pastEventPhoto02, alt: 'AWS SBG members and students gathered with the banner' },
@@ -149,12 +142,18 @@ const pastEventPhotos = [
   { src: pastEventPhoto08, alt: 'AWS SBG student team at the event desk' },
 ];
 
-const eventLearningTracks = [
-  { title: 'Linux & Terminal', description: 'Linux basics, command-line essentials, files and directories.' },
-  { title: 'Git & GitHub', description: 'Version control, repositories, commits, branches and collaboration.' },
-  { title: 'Cloud Fundamentals', description: 'Cloud computing, IaaS, PaaS, SaaS and an introduction to AWS.' },
-  { title: 'Networking Fundamentals', description: 'IP addresses, DNS, HTTP/HTTPS, ports and client-server communication.' },
-];
+const event02Photos = Object.entries(
+  import.meta.glob<{ default: string }>('/src/assets/Event 02/*.jpg', {
+    eager: true,
+    query: '?url',
+  }),
+)
+  .sort(([firstPath], [secondPath]) => firstPath.localeCompare(secondPath, undefined, { numeric: true }))
+  .map(([path, image], index) => ({
+    src: image.default,
+    alt: `From Zero to Builder: Phase 1 event photo ${index + 1}`,
+    key: path,
+  }));
 
 const socialLinks = [
   { name: 'WhatsApp', label: 'WHATSAPP COMMUNITY', description: 'Updates, discussions and announcements for the whole builder community.', href: 'https://chat.whatsapp.com/Ku8BAWKIpWuHsR4bcQ4uXY', icon: MessageCircle },
@@ -180,77 +179,34 @@ const legalContent = {
 } as const;
 
 type LegalDocument = keyof typeof legalContent;
-
-const eventStartTime = new Date('2026-12-23T14:00:00+05:30');
+type PastGallery = 'inauguration' | 'phase-one';
 
 function SectionLabel({ children }: { children: string }) {
   return <div className="section-label"><Minus size={16} strokeWidth={3} /> {children}</div>;
 }
 
-function EventCountdown() {
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    const intervalId = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(intervalId);
-  }, []);
-
-  const millisecondsLeft = Math.max(0, eventStartTime.getTime() - now);
-  const isLive = millisecondsLeft === 0;
-  const units = [
-    ['DAYS', Math.floor(millisecondsLeft / 86_400_000)],
-    ['HOURS', Math.floor((millisecondsLeft / 3_600_000) % 24)],
-    ['MINUTES', Math.floor((millisecondsLeft / 60_000) % 60)],
-    ['SECONDS', Math.floor((millisecondsLeft / 1000) % 60)],
-  ] as const;
-
-  return (
-    <div className={isLive ? 'event-countdown is-live' : 'event-countdown'}>
-      <div className="countdown-status" aria-live="polite">
-        <span className="status-dot" />
-        {isLive ? 'EVENT IS LIVE' : 'COUNTDOWN TO EVENT'}
-      </div>
-      {isLive ? (
-        <div className="event-live-content">
-          <h4>IT'S LIVE — ATTEND IT NOW</h4>
-          <p>Join us at Government Engineering College, Buxar. Follow our Instagram Stories for live updates.</p>
-          <div className="event-live-actions">
-            <a className="button button-primary" href="https://maps.google.com/?q=Government+Engineering+College+Buxar+New+Campus+Mahadah+Bihar+802103" target="_blank" rel="noreferrer">ATTEND THE EVENT NOW <ArrowUpRight size={16} /></a>
-            <a className="button button-ghost-light" href="https://www.instagram.com/aws.sbg.gecbuxar/" target="_blank" rel="noreferrer">FOLLOW INSTAGRAM STORIES <Instagram size={16} /></a>
-          </div>
-        </div>
-      ) : (
-        <>
-          <p className="countdown-intro">We go live at 2:00 PM IST on December 23.</p>
-          <div className="countdown-grid" role="timer">
-            {units.map(([label, value]) => (
-              <div className="countdown-unit" key={label}>
-                <strong>{String(value).padStart(2, '0')}</strong>
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [eventTab, setEventTab] = useState<'UPCOMING' | 'PAST'>('UPCOMING');
+  const [pastGallery, setPastGallery] = useState<PastGallery | null>(null);
   const [expandedMember, setExpandedMember] = useState<string | null>(null);
   const [legalDocument, setLegalDocument] = useState<LegalDocument | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isFinePointer, setIsFinePointer] = useState(true);
-
   useEffect(() => {
-    const mq = window.matchMedia('(pointer: fine)');
-    const update = () => setIsFinePointer(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
+    if (!pastGallery) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPastGallery(null);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [pastGallery]);
 
   const closeMenu = () => setMenuOpen(false);
   useScrollReveal(!loading);
@@ -258,15 +214,16 @@ function App() {
   return (
     <div className={loading ? 'site-shell app-loading' : 'site-shell'}>
       <ScrollProgress />
-      {isFinePointer && <SmoothCursor cursor={<CloudCursor />} />}
-      {isFinePointer && <CursorGlow />}
+      <PointerEffects />
       {loading && <Loader onComplete={() => setLoading(false)} />}
       <div className="announcement"><span>/// AWS SBG GEC BUXAR ///</span><b>LEARN · BUILD · COLLABORATE · GROW</b><a href="#community">JOIN THE COMMUNITY <ArrowUpRight size={14} /></a></div>
       <header className="navbar">
         <a className="brand" href="#top" onClick={closeMenu}><img src={logo} alt="AWS SBG GEC Buxar logo" /><span>AWS SBG <i>·</i> GEC BUXAR</span></a>
         <button className="menu-toggle" aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
-          {['ABOUT', 'EVENTS', 'TEAM', 'PROJECTS', 'RESOURCES', 'COMMUNITY'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
+          {['ABOUT', 'EVENTS', 'TEAM', 'PROJECTS', 'COMMUNITY'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}
+          <a href="/learning.html" onClick={closeMenu}>LEARNING</a>
+          <a href="/volunteer.html" onClick={closeMenu}>VOLUNTEER</a>
           <a className="nav-cta" href="https://chat.whatsapp.com/Ku8BAWKIpWuHsR4bcQ4uXY" target="_blank" rel="noreferrer" onClick={closeMenu}>JOIN US <ArrowUpRight size={15} /></a>
         </nav>
       </header>
@@ -328,50 +285,42 @@ function App() {
             <div><SectionLabel>04 / EVENT LOG</SectionLabel><h2>BUILD. LEARN.<br /><em>REPEAT<span>_</span></em></h2></div>
             <div className="tabs"><button className={eventTab === 'UPCOMING' ? 'active' : ''} onClick={() => setEventTab('UPCOMING')}>UPCOMING</button><button className={eventTab === 'PAST' ? 'active' : ''} onClick={() => setEventTab('PAST')}>PAST</button></div>
           </div>
-          {eventTab === 'PAST' ? <><div className="past-event-summary"><h3>THE ARCHIVE IS JUST GETTING STARTED.</h3><p>Stay connected for upcoming workshops, technical sessions and community activities.</p><a href="https://www.meetup.com/aws-sbg-at-government-engineering-college-buxar/" target="_blank" rel="noreferrer" className="text-link">VIEW MEETUP <ArrowUpRight size={16} /></a><div className="free-badge">₹0 · FREE REGISTRATION</div></div><div className="past-event-gallery" aria-label="Past event photo gallery">{pastEventPhotos.map((photo, index) => <figure className={index === 2 ? 'past-event-photo portrait-photo' : 'past-event-photo'} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /></figure>)}</div></> : (
-            <article className="upcoming-event">
-              <div className="event-artwork">
-                <img className="event-poster" src={eventPoster} alt="From Zero to Builder: Phase 1 — The Foundations event poster" />
-                <img className="event-flyer" src={eventFlyer} alt="From Zero to Builder: Phase 1 event flyer" loading="lazy" />
+          {eventTab === 'UPCOMING' ? (
+            <div className="upcoming-links">
+              <div className="upcoming-links-intro"><span className="status-dot" /><span>THE NEXT BUILD STARTS SOON</span><p>Join our channels to hear about upcoming events and community updates.</p></div>
+              <div className="upcoming-link-grid">
+                <a className="upcoming-link-card" href="https://www.meetup.com/aws-sbg-at-government-engineering-college-buxar/" target="_blank" rel="noreferrer">
+                  <Users size={25} /><span>EVENT CALENDAR</span><strong>Find us on Meetup</strong><p>See upcoming sessions and event announcements.</p><ArrowUpRight size={18} />
+                </a>
+                <a className="upcoming-link-card" href="https://chat.whatsapp.com/Ku8BAWKIpWuHsR4bcQ4uXY" target="_blank" rel="noreferrer">
+                  <MessageCircle size={25} /><span>COMMUNITY UPDATES</span><strong>Join WhatsApp</strong><p>Get event news and updates from the community.</p><ArrowUpRight size={18} />
+                </a>
               </div>
-              <div className="event-content">
-                <div className="event-kicker">EVENT 02 <span>·</span> PHASE 01</div>
-                <h3>From Zero to Builder:<br /><em>Phase 1 – Foundations</em></h3>
-                <p className="event-intro">Ready to move beyond theory and start building? Join AWS Student Builder Group – GEC Buxar for the first phase of our learning roadmap: the foundations every aspiring developer, cloud enthusiast and technology student should know.</p>
-                <EventCountdown />
-                <div className="event-facts">
-                  <div><span>DATE &amp; TIME</span><strong>Wednesday, 23 December 2026<br />2:00 PM – 4:00 PM IST</strong></div>
-                  <div><span>VENUE</span><strong>Government Engineering College, Buxar<br />New Campus, Mahadah, Bihar 802103</strong></div>
-                  <div><span>HOSTED BY</span><strong>AWS Student Builder Group – GEC Buxar</strong></div>
-                  <div><span>EVENT ANCHOR</span><strong>Vaishnavi Sinha</strong></div>
-                </div>
-                <div className="event-tracks">
-                  <h4>WHAT YOU'LL LEARN</h4>
-                  <div className="event-track-grid">{eventLearningTracks.map((track, index) => <div className="event-track" key={track.title}><span>0{index + 1}</span><div><h5>{track.title}</h5><p>{track.description}</p></div></div>)}</div>
-                </div>
-                <div className="event-highlights"><strong>HANDS-ON &amp; BEGINNER FRIENDLY</strong><p>Practical demonstrations, interactive learning, Linux and Git challenges, and team-based problem solving with fellow technology enthusiasts. No advanced technical knowledge required.</p></div>
-                <div className="event-registration">
-                  <div><strong>Registration is closed for now.</strong><p>Join our Meetup group for updates about the next event.</p></div>
-                  <a className="button button-primary" href="https://www.meetup.com/aws-sbg-at-government-engineering-college-buxar/" target="_blank" rel="noreferrer">JOIN MEETUP FOR THE NEXT EVENT <ArrowUpRight size={17} /></a>
-                </div>
-                <p className="event-mantra">LEARN <span>→</span> PRACTISE <span>→</span> BUILD <span>→</span> SHARE <span>→</span> GROW</p>
+            </div>
+          ) : (
+            <div className="past-events">
+              <div className="past-event-summary"><h3>BUILT TOGETHER, REMEMBERED TOGETHER.</h3><p>Explore the moments and milestones that brought our community together.</p></div>
+              <div className="past-event-cards">
+                <button className="past-event-card" onClick={() => setPastGallery('inauguration')} aria-label="Open gallery for AWS SBG GEC Buxar - Community Inauguration & 1-Year Journey">
+                  <div className="past-event-card-banner"><img src={event01Banner} alt="Event 01: Community Inauguration & 1-Year Journey banner" loading="lazy" /></div>
+                  <div className="past-event-card-content"><span>EVENT 01 <Images size={15} /></span><h3>AWS SBG GEC Buxar - Community Inauguration &amp; 1-Year Journey</h3><p>Open the gallery to revisit the community’s first milestones.</p><strong>OPEN GALLERY <ArrowUpRight size={15} /></strong></div>
+                </button>
+                <button className="past-event-card past-event-card-coming" onClick={() => setPastGallery('phase-one')} aria-label="Open gallery for From Zero to Builder: Phase 1">
+                  <div className="past-event-card-banner"><img src={event02Banner} alt="Event 02: From Zero to Builder: Phase 1 banner" loading="lazy" /></div>
+                  <div className="past-event-card-content"><span>EVENT 02 <Images size={15} /></span><h3>FROM ZERO TO BUILDER: PHASE 1</h3><p>Explore all {event02Photos.length} photos from this event.</p><strong>OPEN GALLERY <ArrowUpRight size={15} /></strong></div>
+                </button>
               </div>
-            </article>
+            </div>
           )}
         </section>
 
         <section id="team" className="team section-pad"><div className="section-intro split-intro"><div><SectionLabel>05 / CORE BUILDERS</SectionLabel><h2>MEET THE<br /><em>BUILDERS<span>_</span></em></h2></div><p>One leader. Five core leads. One mission.<br />Every role is an invitation to take ownership.</p></div><div className="team-grid">{team.map((member) => <article className="team-card" key={member.name}><div className="portrait" style={{ '--portrait-accent': member.accent } as CSSProperties}><img src={member.photo} alt={`${member.name}, ${member.role}`} /><div className="portrait-tag">CORE<br />BUILDER</div></div><div className="team-card-content"><div className="team-role">{member.shortRole}</div><h3>{member.name}</h3><button className="responsibilities-toggle" onClick={() => setExpandedMember(expandedMember === member.name ? null : member.name)}>{expandedMember === member.name ? 'HIDE ROLE' : 'VIEW ROLE'} <ChevronDown size={15} className={expandedMember === member.name ? 'rotated' : ''} /></button>{expandedMember === member.name && <ul>{member.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul>}<div className="team-social"><a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} LinkedIn profile`}><Linkedin size={16} /> LINKEDIN PROFILE</a></div></div></article>)}</div>
-          <section className="team-recruitment event-anchor" aria-labelledby="event-anchor-title">
-            <div className="recruitment-copy"><SectionLabel>EVENT 02 / YOUR HOST</SectionLabel><div className="recruitment-status">MEET THE EVENT ANCHOR</div><h3 id="event-anchor-title">YOUR ANCHOR IS<br />VAISHNAVI SINHA.</h3><p>Vaishnavi Sinha will be your anchor for From Zero to Builder: Phase 1 – Foundations.</p></div>
-            <div className="event-anchor-photo"><img src={vaishnaviSinhaPhoto} alt="Vaishnavi Sinha, anchor for From Zero to Builder: Phase 1 – Foundations" /><span>EVENT ANCHOR <i>·</i> 23 DECEMBER 2026</span></div>
-          </section>
+          <div className="team-volunteer-cta"><div><HeartHandshake size={25} /><div><span>GROW WITH THE COMMUNITY</span><h3>YOUR NEXT CHAPTER STARTS HERE.</h3><p>Bring your ideas, creativity and energy to the AWS SBG team.</p></div></div><a className="button button-primary" href="/volunteer.html">EXPLORE VOLUNTEERING <ArrowUpRight size={16} /></a></div>
           <div className="team-principle"><span className="principle-symbol">+</span><div><SectionLabel>TEAM PRINCIPLE</SectionLabel><h3>ONE TEAM. ONE COMMUNITY.</h3><p>These roles represent areas of ownership, not strict boundaries. Anyone can propose a session, prepare a PPT, contribute to documentation or suggest an event. Collaboration over hierarchy.</p></div></div></section>
 
         <section id="projects" className="build-lab section-pad section-navy"><div className="section-intro split-intro"><div><SectionLabel>06 / BUILD LAB</SectionLabel><h2>IDEAS INTO<br /><em>REALITY<span>_</span></em></h2></div><p>Collaborative builds are on the way. Bring a problem, a teammate or simply your curiosity.</p></div><div className="project-coming"><div className="project-icon"><Terminal size={30} /></div><div><div className="project-kicker">PROJECTS COMING SOON</div><h3>THE NEXT BUILD STARTS WITH YOU.</h3><p>The AWS SBG GEC Buxar community is preparing projects and collaborative builds.</p></div><a href="https://chat.whatsapp.com/Ku8BAWKIpWuHsR4bcQ4uXY" target="_blank" rel="noreferrer" className="button button-primary">START A CONVERSATION <ArrowUpRight size={17} /></a></div><div className="project-tags">{['CLOUD PROJECTS', 'AI PROJECTS', 'WEB APPS', 'SERVERLESS', 'DEVOPS', 'OPEN SOURCE'].map((tag) => <span key={tag}>{tag}</span>)}</div></section>
 
-        <section id="resources" className="resources section-pad section-dark"><div className="section-intro split-intro"><div><SectionLabel>07 / LEARNING RESOURCES</SectionLabel><h2>YOUR CLOUD<br /><em>SKILL TREE<span>_</span></em></h2></div><p>Start with the foundations. Follow the questions. Use official AWS learning resources as the collection grows.</p></div><div className="resource-grid">{Object.entries(resources).map(([level, items], index) => <div className="resource-column" key={level}><div className="resource-level"><span>0{index + 1}</span><h3>{level}</h3></div>{items.map((item, i) => <a href="https://aws.amazon.com/training/" target="_blank" rel="noreferrer" key={item}><span>{String(i + 1).padStart(2, '0')}</span>{item}<ExternalLink size={14} /></a>)}</div>)}</div></section>
-
-        <section className="stats section-navy"><div className="stats-inner">{[['0+', 'STUDENTS REACHED'], ['0+', 'EVENTS'], ['0+', 'PROJECTS'], ['6', 'COMMUNITY MEMBERS']].map(([value, label]) => <div className="stat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
+        <section id="learning" className="learning section-pad section-dark"><div className="section-intro split-intro"><div><SectionLabel>07 / LEARNING</SectionLabel><h2>YOUR NEXT<br /><em>CHAPTER<span>_</span></em></h2></div><p>We’re preparing a hands-on learning space for the next generation of builders.</p></div><a className="learning-home-link" href="/learning.html"><div className="learning-coming"><div><BookOpen size={30} /><span>LEARNING HUB · IN PROGRESS</span></div><h3>COMING SOON.</h3><p>Learning paths, practical guides and community resources are on the way.</p><strong>VISIT THE LEARNING HUB <ArrowUpRight size={16} /></strong></div></a></section>
 
         <section id="community" className="connect section-pad"><div className="section-intro split-intro"><div><SectionLabel>08 / STAY CONNECTED</SectionLabel><h2>CONNECT WITH<br /><em>THE COMMUNITY<span>_</span></em></h2></div><p>Stay connected. Stay updated. Keep building.</p></div><div className="social-grid">{socialLinks.map(({ name, label, description, href, icon: Icon }) => <a href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel={href.startsWith('mailto:') ? undefined : 'noreferrer'} className="social-card" key={name}><Icon size={24} /><div><div className="social-label">{label}</div><h3>{name}</h3><p>{description}</p></div><ArrowUpRight className="social-arrow" size={19} /></a>)}</div></section>
 
@@ -380,8 +329,9 @@ function App() {
         <section className="join-cta section-pad"><div className="cta-mark"><Cloud size={34} /></div><SectionLabel>THE NEXT CHAPTER IS OPEN</SectionLabel><h2>READY TO ENTER<br />THE <em>CLOUD?<span>_</span></em></h2><p>Whether you’re writing your first line of code or already building projects, there’s a place for you at AWS SBG GEC Buxar.</p><div className="hero-actions"><a className="button button-primary" href="https://chat.whatsapp.com/Ku8BAWKIpWuHsR4bcQ4uXY" target="_blank" rel="noreferrer">JOIN WHATSAPP <ArrowUpRight size={17} /></a><a className="button button-ghost" href="#events">EXPLORE EVENTS <ChevronRight size={17} /></a></div><div className="cta-foot">FREE TO JOIN <span>·</span> FREE TO LEARN <span>·</span> FREE TO BUILD</div></section>
       </main>
 
-      <footer className="footer"><div className="footer-main"><div className="footer-brand"><a className="brand" href="#top"><img src={logo} alt="AWS SBG GEC Buxar logo" /><span>AWS SBG <i>·</i> GEC BUXAR</span></a><p>Government Engineering College, Buxar</p><a className="footer-email" href="mailto:aws.sbg.gec.buxar@gmail.com">aws.sbg.gec.buxar@gmail.com</a><strong>LEARN. BUILD. GROW.</strong></div><div className="footer-column"><h4>NAVIGATION</h4><a href="#about">About</a><a href="#events">Events</a><a href="#team">Team</a><a href="#projects">Projects</a><a href="#resources">Resources</a><a href="#community">Community</a></div><div className="footer-column"><h4>CONNECT</h4><a href={socialLinks[0].href} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={13} /></a><a href={socialLinks[1].href} target="_blank" rel="noreferrer">Meetup <ArrowUpRight size={13} /></a><a href={socialLinks[2].href} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href={socialLinks[3].href} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a><a href="mailto:aws.sbg.gec.buxar@gmail.com">Email <ArrowUpRight size={13} /></a></div><div className="footer-column"><h4>EXPLORE</h4><a href="https://google.com" target="_blank" rel="noreferrer">Blog <ArrowUpRight size={13} /></a><a href="https://forms.gle/cD5aHAwxmERtGnyd8" target="_blank" rel="noreferrer">Enquiry Form <ArrowUpRight size={13} /></a><button onClick={() => setLegalDocument('disclaimer')}>Disclaimer</button><button onClick={() => setLegalDocument('privacy')}>Privacy Policy</button><button onClick={() => setLegalDocument('terms')}>Terms & Conditions</button></div></div><div className="footer-bottom"><span>© 2026 AWS SBG GEC BUXAR</span><span>GOVERNMENT ENGINEERING COLLEGE, BUXAR</span><span>CHAPTER 2026–2027</span></div></footer>
+      <footer className="footer"><div className="footer-main"><div className="footer-brand"><a className="brand" href="#top"><img src={logo} alt="AWS SBG GEC Buxar logo" /><span>AWS SBG <i>·</i> GEC BUXAR</span></a><p>Government Engineering College, Buxar</p><a className="footer-email" href="mailto:aws.sbg.gec.buxar@gmail.com">aws.sbg.gec.buxar@gmail.com</a><strong>LEARN. BUILD. GROW.</strong></div><div className="footer-column"><h4>NAVIGATION</h4><a href="#about">About</a><a href="#events">Events</a><a href="#team">Team</a><a href="#projects">Projects</a><a href="/learning.html">Learning</a><a href="/volunteer.html">Volunteer</a><a href="#community">Community</a></div><div className="footer-column"><h4>CONNECT</h4><a href={socialLinks[0].href} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={13} /></a><a href={socialLinks[1].href} target="_blank" rel="noreferrer">Meetup <ArrowUpRight size={13} /></a><a href={socialLinks[2].href} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href={socialLinks[3].href} target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a><a href="mailto:aws.sbg.gec.buxar@gmail.com">Email <ArrowUpRight size={13} /></a></div><div className="footer-column"><h4>EXPLORE</h4><a href="https://google.com" target="_blank" rel="noreferrer">Blog <ArrowUpRight size={13} /></a><a href="https://forms.gle/cD5aHAwxmERtGnyd8" target="_blank" rel="noreferrer">Enquiry Form <ArrowUpRight size={13} /></a><button onClick={() => setLegalDocument('disclaimer')}>Disclaimer</button><button onClick={() => setLegalDocument('privacy')}>Privacy Policy</button><button onClick={() => setLegalDocument('terms')}>Terms &amp; Conditions</button></div></div><div className="footer-bottom"><span>© 2026 AWS SBG GEC BUXAR</span><span>GOVERNMENT ENGINEERING COLLEGE, BUXAR</span><span>CHAPTER 2026–2027</span></div></footer>
       {legalDocument && <div className="legal-backdrop" role="presentation" onMouseDown={() => setLegalDocument(null)}><section className="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title" onMouseDown={(event) => event.stopPropagation()}><button className="legal-close" aria-label="Close" onClick={() => setLegalDocument(null)}><X size={20} /></button><div className="legal-kicker">AWS SBG GEC BUXAR</div><h2 id="legal-title">{legalContent[legalDocument].title}</h2><p>{legalContent[legalDocument].text}</p><a href="mailto:aws.sbg.gec.buxar@gmail.com">Questions? Email aws.sbg.gec.buxar@gmail.com <ArrowUpRight size={15} /></a></section></div>}
+      {pastGallery && <div className="past-gallery-backdrop" role="presentation" onMouseDown={() => setPastGallery(null)}><section className="past-gallery-modal" role="dialog" aria-modal="true" aria-labelledby="past-gallery-title" onMouseDown={(event) => event.stopPropagation()}><button className="past-gallery-close" aria-label="Close gallery" onClick={() => setPastGallery(null)}><X size={20} /></button><div className="past-gallery-kicker">{pastGallery === 'inauguration' ? 'EVENT 01 · COMMUNITY MILESTONES' : 'EVENT 02 · PHASE 01'}</div><h2 id="past-gallery-title">{pastGallery === 'inauguration' ? 'AWS SBG GEC Buxar - Community Inauguration & 1-Year Journey' : 'FROM ZERO TO BUILDER: PHASE 1'}</h2><img className="event-gallery-banner" src={pastGallery === 'inauguration' ? event01Banner : event02Banner} alt={pastGallery === 'inauguration' ? 'Event 01 banner' : 'Event 02 banner'} />{pastGallery === 'inauguration' ? <div className="event-gallery-grid">{pastEventPhotos.map((photo) => <figure key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /></figure>)}</div> : <div className="event-gallery-grid">{event02Photos.map((photo) => <figure key={photo.key}><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /></figure>)}</div>}</section></div>}
     </div>
   );
 }
