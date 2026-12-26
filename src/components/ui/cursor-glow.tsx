@@ -11,7 +11,7 @@ import {
 const GLOW_SIZE = 820;
 
 const DARK_SELECTOR =
-  ".section-dark, .section-navy, .hero, .navbar, .footer, .announcement, .showcase-scroll, .legal-backdrop";
+  ".section-dark, .section-navy, .hero, .navbar, .footer, .announcement, .showcase-scroll, .legal-backdrop, .past-gallery-backdrop";
 
 const INTERACTIVE_SELECTOR =
   "a, button, [role='button'], input, select, textarea, label";
